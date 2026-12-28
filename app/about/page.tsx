@@ -11,6 +11,8 @@ import type { AboutDocument } from '@/prismicio-types';
 // если нужен ISR — раз в минуту
 export const revalidate = 60;
 
+const SHOW_TEAM = false;
+
 export default async function AboutPage() {
   const client = createClient();
   const page = await client.getSingle<AboutDocument>('about');
@@ -21,7 +23,7 @@ export default async function AboutPage() {
       <StatsGrid2 />
 
       <SliceZone
-        slices={page.data.slices}
+        slices={SHOW_TEAM ? page.data.slices : page.data.slices.filter(slice => slice.slice_type !== 'team_slice')}
         components={components}
       />
 
